@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d12" />
+  <title>BABA FOREX AI — Screenshot Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">B</span><span>BABA <b>FOREX AI</b><small>SCREENSHOT ANALYST</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="#"><span>▦</span> Nouvo analiz</a>
+      <div class="side-note"><span class="dot"></span> Mòd screenshot aktif</div>
+      <div class="sidebar-bottom">
+        <div class="safe-icon">✓</div>
+        <strong>Analiz avèk prekosyon</strong>
+        <p>AI a pa konekte ak broker ou. Li li imaj ou voye a sèlman.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">TRADING INTELLIGENCE</div><h1>Chart Analysis</h1></div>
+        <div class="status"><span class="dot"></span> SCREENSHOT MODE</div>
+      </header>
+
+      <section class="intro">
+        <div><div class="eyebrow">BABA FOREX AI / ANALYSIS STUDIO</div>
+          <h2>Konprann mache a.<br><em>Deside avèk disiplin.</em></h2>
+          <p>Voye yon screenshot graf trading ou. AI a ap analize estrikti mache a, tandans ak nivo teknik ki vizib yo.</p>
+        </div>
+        <div class="intro-badge"><span>AI</span><small>VISION<br>ENGINE</small></div>
+      </section>
+
+      <section class="workspace">
+        <div class="panel upload-panel">
+          <div class="panel-head"><div><span class="step">01</span><h3>Voye screenshot ou</h3></div><span class="muted">JPG · PNG · WEBP</span></div>
+          <label class="dropzone" id="dropzone" for="chartFile">
+            <input id="chartFile" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+            <div class="upload-icon">↑</div>
+            <strong>Chwazi yon imaj oswa depoze li isit la</strong>
+            <span>Screenshot dwe klè, san twòp koupe · Maksimòm 8 MB</span>
+            <div class="preview-wrap" id="previewWrap" hidden><img id="preview" alt="Screenshot trading ou chwazi" /><button type="button" id="removeImage" class="remove">Retire imaj</button></div>
+          </label>
+
+          <div class="fields">
+            <label>PÈ / ENSTRIMAN <input id="pair" placeholder="Egzanp: EUR/USD, XAU/USD" maxlength="40" /></label>
+            <label>TIMEFRAME
+              <select id="timeframe">
+                <option value="">Chwazi timeframe</option><option>M1</option><option>M5</option><option>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option><option>W1</option><option>MN</option>
+              </select>
+            </label>
+          </div>
+          <label class="notes-label">NÒT OPSYONÈL <textarea id="notes" rows="2" placeholder="Egzanp: Mwen vle verifye yon posib breakout..."></textarea></label>
+          <button id="analyzeBtn" class="analyze-btn" disabled><span>✦</span> ANALYZE MY CHART <b>→</b></button>
+          <p class="privacy">Imaj la voye sou sèvè aplikasyon an pou analiz. Pa mete enfòmasyon pèsonèl oswa detay kont broker ou nan screenshot la.</p>
+        </div>
+
+        <div class="panel result-panel">
+          <div class="panel-head"><div><span class="step">02</span><h3>Rezilta analiz</h3></div><span class="live-tag">AI REPORT</span></div>
+          <div id="emptyState" class="empty-state"><div class="chart-symbol">⌁</div><strong>Analiz ou ap parèt isit la</strong><p>Chwazi yon screenshot epi lanse analiz la pou wè rezilta teknik yo.</p></div>
+          <div id="loadingState" class="loading-state" hidden><div class="spinner"></div><strong>AI ap li screenshot ou...</strong><p>Li estrikti graf la ak enfòmasyon vizib yo.</p></div>
+          <div id="errorState" class="error-state" hidden></div>
+          <div id="report" hidden>
+            <div class="signal-row"><div><span class="muted">SIGNAL ANALIZ</span><div id="decision" class="decision">WAIT</div></div><div class="bias-box"><span class="muted">MARKET BIAS</span><strong id="bias">Unclear</strong></div></div>
+            <div class="meta-row"><span id="symbol">—</span><span id="tf">—</span><span id="confidence">Confidence: —</span></div>
+            <p id="confidenceNote" class="confidence-note"></p>
+            <div class="levels">
+              <div><span>ENTRY</span><strong id="entry">—</strong></div>
+              <div><span>STOP LOSS</span><strong id="sl">—</strong></div>
+              <div><span>TAKE PROFIT</span><strong id="tp">—</strong></div>
+            </div>
+            <div class="report-section"><h4>REZONMAN ANALIZ LA</h4><p id="reasoning"></p></div>
+            <div class="report-grid">
+              <div class="report-section"><h4>OBSÈVASYON</h4><ul id="observations"></ul></div>
+              <div class="report-section"><h4>NIVO TEKNIK</h4><p><b>Support:</b> <span id="support"></span></p><p><b>Resistance:</b> <span id="resistance"></span></p></div>
+              <div class="report-section"><h4>ENDIKATÈ VIZIB</h4><ul id="indicators"></ul></div>
+              <div class="report-section"><h4>ENFÒMASYON KI MANKE</h4><ul id="missing"></ul></div>
+            </div>
+            <div class="report-section"><h4>KI SA KI KA ANILE SENARYO A?</h4><p id="invalidation"></p></div>
+            <div class="disclaimer" id="disclaimer"></div>
+            <button id="newAnalysis" class="secondary-btn">Fè yon lòt analiz</button>
+          </div>
+        </div>
+      </section>
+      <footer>© <span id="year"></span> BABA FOREX AI <span>·</span> Zouti analiz edikatif, pa konsèy finansye.</footer>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
